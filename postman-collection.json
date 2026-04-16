@@ -1,0 +1,189 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Garage Service API",
+  "dateExport": "2026-02-27",
+  "version": "1.1",
+  "folders": [
+    {
+      "id": "1",
+      "name": "Garages",
+      "requests": [
+        {
+          "id": "1-1",
+          "name": "Créer un garage",
+          "method": "POST",
+          "url": "http://localhost:9090/api/v1/garages",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "raw": "{\"name\":\"Garage Paris\",\"address\":\"123 Rue de Paris, Paris\",\"telephone\":\"+33123456789\",\"email\":\"paris@garage.com\",\"horairesOuverture\":{\"MONDAY\":\"09:00-18:00\",\"TUESDAY\":\"09:00-18:00\",\"WEDNESDAY\":\"09:00-18:00\",\"THURSDAY\":\"09:00-18:00\",\"FRIDAY\":\"09:00-18:00\",\"SATURDAY\":\"10:00-16:00\"}}"
+          }
+        },
+        {
+          "id": "1-2",
+          "name": "Lister tous les garages",
+          "method": "GET",
+          "url": "http://localhost:9090/api/v1/garages"
+        },
+        {
+          "id": "1-3",
+          "name": "Récupérer un garage",
+          "method": "GET",
+          "url": "http://localhost:9090/api/v1/garages/1"
+        },
+        {
+          "id": "1-4",
+          "name": "Modifier un garage",
+          "method": "PUT",
+          "url": "http://localhost:9090/api/v1/garages/1",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "raw": "{\"name\":\"Garage Paris Modifié\",\"address\":\"456 Avenue de Paris, Paris\",\"telephone\":\"+33123456789\",\"email\":\"paris@garage.com\",\"horairesOuverture\":{\"MONDAY\":\"08:00-19:00\"}}"
+          }
+        },
+        {
+          "id": "1-5",
+          "name": "Supprimer un garage",
+          "method": "DELETE",
+          "url": "http://localhost:9090/api/v1/garages/1"
+        },
+        {
+          "id": "1-6",
+          "name": "Rechercher par nom",
+          "method": "GET",
+          "url": "http://localhost:9090/api/v1/garages/search/by-name?name=Paris"
+        },
+        {
+          "id": "1-7",
+          "name": "Rechercher par ville",
+          "method": "GET",
+          "url": "http://localhost:9090/api/v1/garages/search/by-city?city=Paris"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Véhicules",
+      "requests": [
+        {
+          "id": "2-1",
+          "name": "Créer un véhicule",
+          "method": "POST",
+          "url": "http://localhost:9090/api/v1/vehicles",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "raw": "{\"brand\":\"Renault\",\"model\":\"Clio\",\"year\":2023,\"fuelType\":\"DIESEL\",\"licensePlate\":\"ABC-123\",\"garageId\":1}"
+          }
+        },
+        {
+          "id": "2-2",
+          "name": "Lister tous les véhicules",
+          "method": "GET",
+          "url": "http://localhost:9090/api/v1/vehicles"
+        },
+        {
+          "id": "2-3",
+          "name": "Récupérer un véhicule",
+          "method": "GET",
+          "url": "http://localhost:9090/api/v1/vehicles/1"
+        },
+        {
+          "id": "2-4",
+          "name": "Véhicules d'un garage",
+          "method": "GET",
+          "url": "http://localhost:9090/api/v1/vehicles/garage/1"
+        },
+        {
+          "id": "2-5",
+          "name": "Véhicules par modèle",
+          "method": "GET",
+          "url": "http://localhost:9090/api/v1/vehicles/model/Clio"
+        },
+        {
+          "id": "2-6",
+          "name": "Véhicules par type carburant",
+          "method": "GET",
+          "url": "http://localhost:9090/api/v1/vehicles/fuel-type/DIESEL"
+        },
+        {
+          "id": "2-7",
+          "name": "Modifier un véhicule",
+          "method": "PUT",
+          "url": "http://localhost:9090/api/v1/vehicles/1",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "raw": "{\"brand\":\"Renault\",\"model\":\"Scenic\",\"year\":2023,\"fuelType\":\"DIESEL\",\"licensePlate\":\"ABC-124\",\"garageId\":1}"
+          }
+        },
+        {
+          "id": "2-8",
+          "name": "Supprimer un véhicule",
+          "method": "DELETE",
+          "url": "http://localhost:9090/api/v1/vehicles/1"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Accessoires",
+      "requests": [
+        {
+          "id": "3-1",
+          "name": "Créer un accessoire",
+          "method": "POST",
+          "url": "http://localhost:9090/api/v1/accessories",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "raw": "{\"name\":\"Sunroof\",\"description\":\"Panoramic sunroof\",\"price\":500.00,\"type\":\"COMFORT\",\"vehicleId\":1}"
+          }
+        },
+        {
+          "id": "3-2",
+          "name": "Lister tous les accessoires",
+          "method": "GET",
+          "url": "http://localhost:9090/api/v1/accessories"
+        },
+        {
+          "id": "3-3",
+          "name": "Récupérer un accessoire",
+          "method": "GET",
+          "url": "http://localhost:9090/api/v1/accessories/1"
+        },
+        {
+          "id": "3-4",
+          "name": "Accessoires d'un véhicule",
+          "method": "GET",
+          "url": "http://localhost:9090/api/v1/accessories/vehicle/1"
+        },
+        {
+          "id": "3-5",
+          "name": "Modifier un accessoire",
+          "method": "PUT",
+          "url": "http://localhost:9090/api/v1/accessories/1",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "raw": "{\"name\":\"Panoramic Sunroof\",\"description\":\"Large panoramic sunroof\",\"price\":600.00,\"type\":\"COMFORT\",\"vehicleId\":1}"
+          }
+        },
+        {
+          "id": "3-6",
+          "name": "Supprimer un accessoire",
+          "method": "DELETE",
+          "url": "http://localhost:9090/api/v1/accessories/1"
+        }
+      ]
+    }
+  ]
+}
+
